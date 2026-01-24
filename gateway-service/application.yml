@@ -91,4 +91,4 @@ eureka:
 application:
   security:
     m2m:
-      key: ${M2M_API_KEY:motulfan-m2m-secret}
+      key: ${M2M_API_KEY:545H)uHJzrSydam3}
