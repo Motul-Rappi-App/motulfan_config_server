@@ -44,7 +44,9 @@ spring:
           predicates:
             - Path=/promotion/**
           filters:
-            - AuthFilter
+            - name: AuthFilter
+              args:
+                m2mEnabled: true
         - id: RAPPICOURIERS-MICROSERVICE
           uri: lb://RAPPICOURIERS-MICROSERVICE/
           predicates:
@@ -60,13 +62,17 @@ spring:
           predicates:
             - Path=/registerPromotion/**
           filters:
-            - AuthFilter
+            - name: AuthFilter
+              args:
+                m2mEnabled: true
         - id: COMMERCE-MICROSERVICE
           uri: lb://COMMERCE-MICROSERVICE/
           predicates:
             - Path=/commerce/**
           filters:
-            - AuthFilter
+            - name: AuthFilter
+              args:
+                m2mEnabled: true
         - id: ADMIN-MICROSERVICE
           uri: lb://ADMIN-MICROSERVICE/
           predicates:
@@ -81,3 +87,8 @@ eureka:
 
   instance:
     hostname: localhost
+
+application:
+  security:
+    m2m:
+      key: ${M2M_API_KEY:545H)uHJzrSydam3}
